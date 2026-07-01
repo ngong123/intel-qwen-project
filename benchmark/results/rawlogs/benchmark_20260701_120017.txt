@@ -1,0 +1,97 @@
+Openclaw Benchmark  --  model: qwen3.5:0.8b
+Configs : ['baseline', 'iter1_prompt_opt', 'iter2_single_pass', 'iter3_ollama_params']
+Tasks   : ['simple', 'medium', 'complex']
+Results : c:\Users\ngong\openclaw\benchmark\results
+
+
+------------------------------------------------------------
+  Config : baseline
+  Task   : Hello World (low)
+------------------------------------------------------------
+  Done   : 24.1s | 1 calls | 18.6 tok/s | success=True
+  Files  : hello.py -> c:\Users\ngong\openclaw\benchmark\results\outputs_20260701_120017\simple
+
+------------------------------------------------------------
+  Config : baseline
+  Task   : Two Sum (medium)
+------------------------------------------------------------
+  Done   : 85.9s | 1 calls | 19.4 tok/s | success=True
+  Files  : two_sum.py -> c:\Users\ngong\openclaw\benchmark\results\outputs_20260701_120017\medium
+
+------------------------------------------------------------
+  Config : baseline
+  Task   : Refactor + Unit Tests (high)
+------------------------------------------------------------
+  Done   : 101.2s | 1 calls | 19.0 tok/s | success=True
+  Files  : stats.py -> c:\Users\ngong\openclaw\benchmark\results\outputs_20260701_120017\complex
+
+------------------------------------------------------------
+  Config : iter1_prompt_opt
+  Task   : Hello World (low)
+------------------------------------------------------------
+  Done   : 13.0s | 1 calls | 19.6 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter1_prompt_opt
+  Task   : Two Sum (medium)
+------------------------------------------------------------
+  Done   : 25.3s | 1 calls | 19.3 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter1_prompt_opt
+  Task   : Refactor + Unit Tests (high)
+------------------------------------------------------------
+  Done   : 33.2s | 1 calls | 17.8 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter2_single_pass
+  Task   : Hello World (low)
+------------------------------------------------------------
+  Done   : 12.4s | 1 calls | 19.4 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter2_single_pass
+  Task   : Two Sum (medium)
+------------------------------------------------------------
+  Done   : 44.1s | 1 calls | 19.0 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter2_single_pass
+  Task   : Refactor + Unit Tests (high)
+------------------------------------------------------------
+  Done   : 44.8s | 1 calls | 19.0 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter3_ollama_params
+  Task   : Hello World (low)
+------------------------------------------------------------
+  Done   : 20.5s | 1 calls | 19.8 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter3_ollama_params
+  Task   : Two Sum (medium)
+------------------------------------------------------------
+  Done   : 29.6s | 1 calls | 19.7 tok/s | success=True
+
+------------------------------------------------------------
+  Config : iter3_ollama_params
+  Task   : Refactor + Unit Tests (high)
+------------------------------------------------------------
+  Done   : 31.7s | 1 calls | 18.8 tok/s | success=True
+
+======================================================================
+Task                 Config                 Time(s) Calls   Tok/s Pass
+----------------------------------------------------------------------
+Hello World          baseline                  24.1     1    18.6  YES
+Two Sum              baseline                  85.9     1    19.4  YES
+Refactor + Unit Tests baseline                 101.2     1    19.0  YES
+Hello World          iter1_prompt_opt          13.0     1    19.6  YES
+Two Sum              iter1_prompt_opt          25.3     1    19.3  YES
+Refactor + Unit Tests iter1_prompt_opt          33.2     1    17.8  YES
+Hello World          iter2_single_pass         12.4     1    19.4  YES
+Two Sum              iter2_single_pass         44.1     1    19.0  YES
+Refactor + Unit Tests iter2_single_pass         44.8     1    19.0  YES
+Hello World          iter3_ollama_params       20.5     1    19.8  YES
+Two Sum              iter3_ollama_params       29.6     1    19.7  YES
+Refactor + Unit Tests iter3_ollama_params       31.7     1    18.8  YES
+======================================================================

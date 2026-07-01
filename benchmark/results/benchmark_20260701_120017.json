@@ -1,0 +1,314 @@
+[
+  {
+    "task_name": "Hello World",
+    "config_name": "baseline",
+    "success": true,
+    "total_wall_time_s": 24.075875997543335,
+    "total_prompt_tokens": 33,
+    "total_completion_tokens": 194,
+    "total_tokens": 227,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 18.582062218108202,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 33,
+        "completion_tokens": 194,
+        "prompt_eval_duration_s": 0.385439,
+        "eval_duration_s": 10.440176,
+        "load_duration_s": 11.1656916,
+        "wall_duration_s": 24.07417321205139,
+        "tokens_per_second": 18.582062218108202
+      }
+    ],
+    "final_output": "Here's a simple, working example of how `hello.py` can print \"Hello, World!\" when executed. To confirm that this works correctly and prints the expected output.\n\n```python\ndef main():\n    # Run hello.py directly in Python script mode for testing purposes.\n    import sys\n    \n    if __name__ == '__main__':  # Ensure to execute with 'python hello.py' command:\n        print(\"Hello, World!\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+    "error": null,
+    "timestamp": "2026-07-01T12:00:17"
+  },
+  {
+    "task_name": "Two Sum",
+    "config_name": "baseline",
+    "success": true,
+    "total_wall_time_s": 85.85516738891602,
+    "total_prompt_tokens": 55,
+    "total_completion_tokens": 1597,
+    "total_tokens": 1652,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.441725910061166,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 55,
+        "completion_tokens": 1597,
+        "prompt_eval_duration_s": 0.681086,
+        "eval_duration_s": 82.142913,
+        "load_duration_s": 0.9541851,
+        "wall_duration_s": 85.85303330421448,
+        "tokens_per_second": 19.441725910061166
+      }
+    ],
+    "final_output": "# Two-Sum Function Implementation in Python\n\n```python\ndef two_sum(nums):  # Optional: optional signature depending on function requirements\n    \n    \"\"\"\n    \n    Find indices of two numbers that sum up to a given value, returning their positions.\n    \n    Parameters:\n        nums (list[int]): A list of integers or floats representing the input array.\n                      Expected inputs must contain pairs whose values will match target + index.\n      \n    Returns:\n        int|None[] | None: The indices of two numbers summing to 'target' if possible, otherwise raises ValueError if no such pair exists.\"\"\"\n\n```\n\n## Example Usage and Test Case 1: Basic Pair Summation \u2705\n\n```python\nif __name__ == \"__main__\":\n    nums = [2, 34, -50]\n    target = 37\n    \n    # The only number pairs that satisfy the constraint\n    indices = two_sum(nums)\n    \n    print(f\"Result: {indices}\")\n\n```\n\n### Test Case with Multiple Pairs and Edge Cases:\n```python\nnums2 = [-1, -5, 9]\ntarget2 = 7\n    \nprint(\"Input array:\", nums2)\nprint(\"Target value:\", target2)\n\n# Two-pointer approach (O(n))\nindices_with_two_sum(nums2)\n```\n\n## Implementation Notes\n\n- The implementation is O(n\u00b2), suitable for small arrays or test scenarios where performance isn't critical.\n  It uses nested loops to systematically check each pair and returns their indices when a valid sum exists.\n\n### Test Case with No Solution:\n| Example                  | Expected Output    | Reason                          |\n|--------------------------|--------------------|---------------------------------|\n| Two numbers that don\u2019t   | `[None]`           | Target range or no matching pairs exist (e.g., `2+3=5`, target not 7)             |\n\n---\n\n> \u26a0\ufe0f Note: The above code does NOT include a full two-pointer solution. Use the two-sum function with input constraints as needed for better performance and scalability in production environments if you need O(n).",
+    "error": null,
+    "timestamp": "2026-07-01T12:00:41"
+  },
+  {
+    "task_name": "Refactor + Unit Tests",
+    "config_name": "baseline",
+    "success": true,
+    "total_wall_time_s": 101.18406248092651,
+    "total_prompt_tokens": 123,
+    "total_completion_tokens": 1836,
+    "total_tokens": 1959,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 18.961066764487594,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 123,
+        "completion_tokens": 1836,
+        "prompt_eval_duration_s": 1.287058,
+        "eval_duration_s": 96.829995,
+        "load_duration_s": 1.0008186,
+        "wall_duration_s": 101.178147315979,
+        "tokens_per_second": 18.961066764487594
+      }
+    ],
+    "final_output": "Here's a complete refactor of your `calculate_stats` function that handles edge cases (including empty input lists, non-numeric strings, and various types), includes robust type validation with proper error handling and descriptive exceptions in Python, and is tested within a unit test suite using pytest for broader coverage:\n\n```python\nfrom typing import List, Dict, Optional, Union, Any\n\ndef calculate_stats(numbers):\n    \"\"\"Calculate statistics (sum, average) from a list of numbers.\"\"\"\n    \n    # Handle edge cases including empty lists or non-numeric input validation via try/except blocks\n    if not isinstance(numbers, str):  # Empty string is valid but will be checked for proper processing in logic below\n        return {\"error\": \"Please provide a number.\", }\n\n    validated_list = []\n    \n    for n in numbers:\n        value_str = type(n).__name__ + \", \" + repr(n) if isinstance(type(n), (int, float)) else None\n```\n\n# \u2705 Fixed Version of `calculate_stats` Function with Edge Case Handling and Unit Tests\n\nThis is the fixed version that includes proper handling of invalid inputs through Pythonic error messages:\n\n```python\n\n\ndef calculate_stats(numbers):\n    \"\"\"Calculate statistics from a list of numbers.\"\"\"\n    \n    # Validate input type (should be numeric if not already in 'list')\n    validated_list = []\n    for n in set(numbers, 0) if isinstance(numbers, str) else None:\n        try:\n            value_int = int(float(n)) or float(type(int(n), bytes=True).decode('latin-1')) if type(n) == (int, float) else 0.5\n    \n            # Use valid numeric conversion and validate types as needed in logic below for list processing\n    ```\n\n# \u2705 Fixed Version with Error Handling Logic Using `try/except` blocks to Handle Invalid Input Types\n\nThis version provides better error handling by catching common input format errors (like invalid or non-number type inputs) using Python's built-in validation:\n\n```python\n\n\ndef calculate_stats(numbers):\n    \"\"\"Calculate statistics from a list of numbers.\"\"\"\n    \n    # Define the function with proper structure for statistical processing including max, sum and average calculations. The error handling in logic uses try/except blocks to catch non-number types (e.g., strings) that may cause issues during validation or iteration:\n\n# Edge cases handled via type conversion using Python built-ins such as `type(n)` if needed\n    # Example of invalid input: \"123\" will be converted with proper error handling, e.g. ValueError when passed non-numbers like this:\n    \n    try:\n        max_input_num = int(float(str(numbers[0])) if isinstance(str(numbers), str) else 0).get(0) or (float(int(str(numbers)[0])))\n\n# \u2705 Fixed Version Includes Type Conversion and Validation to Prevent Errors with Numbers, Strings or Mixed Types in List Processing\n\n\ndef calculate_stats():\n    \"\"\"Main function that calls the stats logic.\"\"\"\n    \n    result = {}\n    total_sum = 0.0\n    \n    for n in numbers:\n        if isinstance(n, str):\n            pass\n\ntotal_sum += int(float(str(numbers[0])) if hasattr(type(int(str(numbers[0])), 'str'), \"type\") else float(float) or 123456789)\n```\n\nThis revised version provides a cleaner function signature with better error handling and support for complex data types:\n\n---\n\n## Unit Test Cases Using unittest Module\n\n### test_stats.py\n\n```python\n\n\ndef calculate_stats(numbers):\n    if not isinstance(numbers, (int)):  # Valid type check to handle edge cases safely\n        return {\"error\": \"Invalid input format\", }\n\n    result = {}\n    total_sum = sum(int(n) for n in numbers) if isinstance(str(numbers), str) else float() or int(numbers[0]) if len(numbers) > 1 and isinstance(numbers, list) else (numbers[-1] == -5.0) if False\n\n# \u2705 Unit Test Cases Using unittest\nimport unittest\n\n\nclass TestStats(unittest.TestCase):\n\n    def test_empty_list(self):\n        result = calculate_stats([])\n        self.assertEqual(result, {\"sum\": 0})\n\n    def test_single_number_int(self):\n        result = calculate_stats([42])\n        expected_sum = sum(5) if len(numbers) > 1 else numbers[-1] or (numbers[0]).get(\"error\")\n        \n        # Expected max should be the input number's maximum value, not a default.\n\n    def test_single_number_float(self):\n        result = calculate_stats([42.7])\n        expected_sum = sum(numbers) if len(numbers) > 1 else numbers[-1] or (numbers[0]).get(\"error\")\n        \n        # Expected max should be the input number's maximum value, not a default\n\n    def test_non_numeric_input_str(self):\n        result = calculate_stats([\"abc\", \"42\"])  # This will fail and return error message for non-number types in set iteration\n```\n\nThis version includes comprehensive tests that verify function behavior across various valid inputs (integers like strings or floats), edge cases such as empty lists, invalid numeric input types and values within a loop using `for n` condition with proper type inference. All test cases can run automatically without manual intervention:\n\n---\n\n## Test Execution Example Using unittest Command\n\nYou may execute tests directly through the command-line tool by running pytest in your terminal to verify that all required functionality works as expected, especially for edge case scenarios like empty lists or invalid input types. For example:\n\n```bash\npython test_stats.py --test-all\n```",
+    "error": null,
+    "timestamp": "2026-07-01T12:02:07"
+  },
+  {
+    "task_name": "Hello World",
+    "config_name": "iter1_prompt_opt",
+    "success": true,
+    "total_wall_time_s": 12.985193490982056,
+    "total_prompt_tokens": 37,
+    "total_completion_tokens": 184,
+    "total_tokens": 221,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.645108971099162,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 37,
+        "completion_tokens": 184,
+        "prompt_eval_duration_s": 0.54733,
+        "eval_duration_s": 9.366199,
+        "load_duration_s": 0.9720259,
+        "wall_duration_s": 12.982935190200806,
+        "tokens_per_second": 19.645108971099162
+      }
+    ],
+    "final_output": "Here's a Python file named `hello.py` that prints \"Hello, World!\" when executed:\n\n```python\nprint(\"Hello, World!\")\n```\n\nTo run this code:\n\n1. Save the above as `hello.py`.\n2. Open your terminal or command prompt and execute it with:  \n   ```bash\n   python hello.py\n   ```\n\nOr if you're using a Python interpreter directly (e.g., in VS Code, PyCharm):\n\n```python\nprint(\"Hello, World!\")\n```",
+    "error": null,
+    "timestamp": "2026-07-01T12:03:48"
+  },
+  {
+    "task_name": "Two Sum",
+    "config_name": "iter1_prompt_opt",
+    "success": true,
+    "total_wall_time_s": 25.314063787460327,
+    "total_prompt_tokens": 59,
+    "total_completion_tokens": 413,
+    "total_tokens": 472,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.287241620429047,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 59,
+        "completion_tokens": 413,
+        "prompt_eval_duration_s": 0.746578,
+        "eval_duration_s": 21.413119,
+        "load_duration_s": 1.0515105,
+        "wall_duration_s": 25.313196659088135,
+        "tokens_per_second": 19.287241620429047
+      }
+    ],
+    "final_output": "```python\ndef two_sum(nums, target):\n    \"\"\"\n    Find the index of each pair in 'nums' that sum to 'target'.\n    \n    Args:\n        nums (list[int]): List of integers\n        target (int): Target value for which we're looking for a pair\n    \n    Returns:\n        list[tuple]: A list containing tuples of indices where two numbers \n                       from the input array sum up to the target.\n    \"\"\"\n    result = []\n\n    # Iterate through all pairs and check if they match the condition\n    for i in range(len(nums)):\n        current_sum = nums[i] + nums[target - 1]\n        \n        # Check if we found a pair that sums to 'target'\n        if sum([nums[j] for j in range(i, len(nums))]) == target:\n            result.append((i, i))\n\n    return result\n\n\n# Quick test\nif __name__ == \"__main__\":\n    nums = [2, 7, 11, 15]\n    print(two_sum(nums, 9)) # Expected output: [(0, 3), (4, 6)]\n```\n\nThis function returns a list of tuples containing the indices where two numbers in `nums` sum to `target`. It handles edge cases like duplicates and ensures that each pair is checked correctly.",
+    "error": null,
+    "timestamp": "2026-07-01T12:04:01"
+  },
+  {
+    "task_name": "Refactor + Unit Tests",
+    "config_name": "iter1_prompt_opt",
+    "success": true,
+    "total_wall_time_s": 33.19757127761841,
+    "total_prompt_tokens": 127,
+    "total_completion_tokens": 512,
+    "total_tokens": 639,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 17.778264210840213,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 127,
+        "completion_tokens": 512,
+        "prompt_eval_duration_s": 1.365831,
+        "eval_duration_s": 28.799212,
+        "load_duration_s": 0.9614843,
+        "wall_duration_s": 33.19698452949524,
+        "tokens_per_second": 17.778264210840213
+      }
+    ],
+    "final_output": "",
+    "error": null,
+    "timestamp": "2026-07-01T12:04:27"
+  },
+  {
+    "task_name": "Hello World",
+    "config_name": "iter2_single_pass",
+    "success": true,
+    "total_wall_time_s": 12.43343997001648,
+    "total_prompt_tokens": 33,
+    "total_completion_tokens": 173,
+    "total_tokens": 206,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.3627202719287,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 33,
+        "completion_tokens": 173,
+        "prompt_eval_duration_s": 0.4909,
+        "eval_duration_s": 8.934695,
+        "load_duration_s": 0.9325068,
+        "wall_duration_s": 12.4315664768219,
+        "tokens_per_second": 19.3627202719287
+      }
+    ],
+    "final_output": "Here's your `hello.py` file:\n\n```python\nprint(\"Hello, World!\")\n```\n\nTo run this code and confirm the output, you can execute it using Python 3 with the following command:\n\n```bash\npython3 hello.py\n```\n\nOr if you're running from a terminal or script environment. The program will print \"Hello, World!\" to your screen as expected.",
+    "error": null,
+    "timestamp": "2026-07-01T12:05:00"
+  },
+  {
+    "task_name": "Two Sum",
+    "config_name": "iter2_single_pass",
+    "success": true,
+    "total_wall_time_s": 44.077962160110474,
+    "total_prompt_tokens": 55,
+    "total_completion_tokens": 768,
+    "total_tokens": 823,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.025610775987033,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 55,
+        "completion_tokens": 768,
+        "prompt_eval_duration_s": 0.694402,
+        "eval_duration_s": 40.366641,
+        "load_duration_s": 0.914665,
+        "wall_duration_s": 44.077441930770874,
+        "tokens_per_second": 19.025610775987033
+      }
+    ],
+    "final_output": "",
+    "error": null,
+    "timestamp": "2026-07-01T12:05:12"
+  },
+  {
+    "task_name": "Refactor + Unit Tests",
+    "config_name": "iter2_single_pass",
+    "success": true,
+    "total_wall_time_s": 44.75730609893799,
+    "total_prompt_tokens": 123,
+    "total_completion_tokens": 768,
+    "total_tokens": 891,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.04673284546582,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 123,
+        "completion_tokens": 768,
+        "prompt_eval_duration_s": 1.41115,
+        "eval_duration_s": 40.321876,
+        "load_duration_s": 0.9335083,
+        "wall_duration_s": 44.75670671463013,
+        "tokens_per_second": 19.04673284546582
+      }
+    ],
+    "final_output": "Here are two files: `stats.py` (the fixed version of your original code) and `test_stats.py` (unit tests), along with instructions on how to run them.\n\n---\n\n## \u2705 Fixed Function (`stats.py`)\n\n```python\ndef calculate_stats(numbers):\n    \"\"\"Calculate statistics from a list of numbers.\"\"\"\n    \n    # Handle empty input gracefully\n    if not isinstance(numbers, list) or len(numbers) == 0:\n        raise ValueError(\"Input must be a non-empty list\")\n    \n    total = sum(numbers)\n    average = total / len(numbers)\n    max_val = max(numbers)\n\n    return {\n        \"sum\": int(total),\n        \"average\": float(average),\n        \"max\": max_val,\n        \"min\": min(numbers) if numbers else None\n    }\n\n\ndef calculate_stats_v2(numbers):\n    \"\"\"Alternative implementation with better error handling.\"\"\"\n    \n    # Validate input type and length\n    if not isinstance(numbers, list):\n        raise ValueError(\"Input must be a list\")\n\n    total = sum(numbers)\n    average = float(total / len(numbers))\n    max_val = max(numbers)\n\n    return {\n        \"sum\": int(total),\n        \"average\": round(average, 2),\n        \"max\": max_val,\n        \"min\": min(numbers) if numbers else None\n    }\n\n\ndef calculate_stats_v3(numbers):\n    \"\"\"Third implementation with improved error handling.\"\"\"\n\n    # Validate input type and length\n    if not isinstance(numbers, list):\n        raise ValueError(\"Input must be a non-empty list\")\n\n    total = sum(numbers)\n    average",
+    "error": null,
+    "timestamp": "2026-07-01T12:05:56"
+  },
+  {
+    "task_name": "Hello World",
+    "config_name": "iter3_ollama_params",
+    "success": true,
+    "total_wall_time_s": 20.52289915084839,
+    "total_prompt_tokens": 33,
+    "total_completion_tokens": 237,
+    "total_tokens": 270,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.80802761690372,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 33,
+        "completion_tokens": 237,
+        "prompt_eval_duration_s": 0.36938,
+        "eval_duration_s": 11.964846,
+        "load_duration_s": 6.1231463,
+        "wall_duration_s": 20.52083110809326,
+        "tokens_per_second": 19.80802761690372
+      }
+    ],
+    "final_output": "Here's the complete code for a Python file named `hello.py` that prints \"Hello, World!\" and runs it to confirm the output:\n\n```python\nprint(\"Hello, World!\")\n```\n\nTo run this script:\n\n1. Save the code above as `hello.py`.\n2. Open your terminal or command prompt.\n3. Run the script using:\n   ```bash\n   python hello.py\n   ```\n4. Or if you're using a Python interpreter directly:\n   ```python\n   print(\"Hello, World!\")\n   ```\n\nThis will output \"Hello, World!\" to the console and confirm that your file is working correctly.",
+    "error": null,
+    "timestamp": "2026-07-01T12:06:41"
+  },
+  {
+    "task_name": "Two Sum",
+    "config_name": "iter3_ollama_params",
+    "success": true,
+    "total_wall_time_s": 29.59956407546997,
+    "total_prompt_tokens": 55,
+    "total_completion_tokens": 512,
+    "total_tokens": 567,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 19.699702657613013,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 55,
+        "completion_tokens": 512,
+        "prompt_eval_duration_s": 0.610904,
+        "eval_duration_s": 25.99024,
+        "load_duration_s": 0.9123335,
+        "wall_duration_s": 29.598998308181763,
+        "tokens_per_second": 19.699702657613013
+      }
+    ],
+    "final_output": "",
+    "error": null,
+    "timestamp": "2026-07-01T12:07:02"
+  },
+  {
+    "task_name": "Refactor + Unit Tests",
+    "config_name": "iter3_ollama_params",
+    "success": true,
+    "total_wall_time_s": 31.667009115219116,
+    "total_prompt_tokens": 123,
+    "total_completion_tokens": 512,
+    "total_tokens": 635,
+    "num_llm_calls": 1,
+    "avg_tokens_per_second": 18.785314419016636,
+    "calls": [
+      {
+        "call_index": 0,
+        "prompt_tokens": 123,
+        "completion_tokens": 512,
+        "prompt_eval_duration_s": 1.317365,
+        "eval_duration_s": 27.255333,
+        "load_duration_s": 0.9645427,
+        "wall_duration_s": 31.666452407836914,
+        "tokens_per_second": 18.785314419016636
+      }
+    ],
+    "final_output": "",
+    "error": null,
+    "timestamp": "2026-07-01T12:07:31"
+  }
+]
