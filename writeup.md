@@ -50,7 +50,7 @@ I followed the suggested tasks from the assignment spec.
 **Key baseline observation:** Tokens/second is roughly constant at ~24 tok/s (CPU-bound inference limit). Total completion time scaled with the completion tokens the model generated and the complexity of the task. The complex task taking 93.8s despite a single LLM call makes me believe the culprit is the model's chain of thought vebosity, not agentic round-trip or multi-turn overheads.
 
 
-## 3. Optimization Iterations4
+## 3. Optimization Iterations
 
 I chose to focus on the prompt and context optimization path:
 - Context optimization is the highest impact optimization for small models on CPU (removing think tokens is a software change with no hardware dependency)
